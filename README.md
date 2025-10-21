@@ -38,7 +38,7 @@ All requests are routed to the Paradex testnet base URL defined in `backend/app.
 The frontend is a static site that expects the backend to be reachable at `http://127.0.0.1:8000`. Serve it from the repository root while the backend is running:
 
 ```bash
-python -m http.server 5500 --directory frontend
+python3.9 -m http.server 5500 --directory frontend
 ```
 
 Then open `http://127.0.0.1:5500/index.html` in a browser to complete the onboarding flow and browse account information.

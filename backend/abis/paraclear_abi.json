@@ -1,0 +1,3655 @@
+[
+  {
+    "type": "impl",
+    "name": "ParaclearAccessControlImpl",
+    "interface_name": "openzeppelin_access::accesscontrol::interface::IAccessControl"
+  },
+  {
+    "type": "enum",
+    "name": "core::bool",
+    "variants": [
+      {
+        "name": "False",
+        "type": "()"
+      },
+      {
+        "name": "True",
+        "type": "()"
+      }
+    ]
+  },
+  {
+    "type": "interface",
+    "name": "openzeppelin_access::accesscontrol::interface::IAccessControl",
+    "items": [
+      {
+        "type": "function",
+        "name": "has_role",
+        "inputs": [
+          {
+            "name": "role",
+            "type": "core::felt252"
+          },
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "get_role_admin",
+        "inputs": [
+          {
+            "name": "role",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "grant_role",
+        "inputs": [
+          {
+            "name": "role",
+            "type": "core::felt252"
+          },
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "revoke_role",
+        "inputs": [
+          {
+            "name": "role",
+            "type": "core::felt252"
+          },
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "renounce_role",
+        "inputs": [
+          {
+            "name": "role",
+            "type": "core::felt252"
+          },
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      }
+    ]
+  },
+  {
+    "type": "impl",
+    "name": "SRC5Implementation",
+    "interface_name": "openzeppelin_introspection::interface::ISRC5"
+  },
+  {
+    "type": "interface",
+    "name": "openzeppelin_introspection::interface::ISRC5",
+    "items": [
+      {
+        "type": "function",
+        "name": "supports_interface",
+        "inputs": [
+          {
+            "name": "interface_id",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "view"
+      }
+    ]
+  },
+  {
+    "type": "impl",
+    "name": "ParaclearImpl",
+    "interface_name": "paradex_paraclear::paraclear::interface::IParaclear"
+  },
+  {
+    "type": "struct",
+    "name": "core::byte_array::ByteArray",
+    "members": [
+      {
+        "name": "data",
+        "type": "core::array::Array::<core::bytes_31::bytes31>"
+      },
+      {
+        "name": "pending_word",
+        "type": "core::felt252"
+      },
+      {
+        "name": "pending_word_len",
+        "type": "core::integer::u32"
+      }
+    ]
+  },
+  {
+    "type": "enum",
+    "name": "paradex_paraclear::paraclear::interface::OrderCategory",
+    "variants": [
+      {
+        "name": "Unspecified",
+        "type": "()"
+      },
+      {
+        "name": "API",
+        "type": "()"
+      },
+      {
+        "name": "RPI",
+        "type": "()"
+      },
+      {
+        "name": "Interactive",
+        "type": "()"
+      }
+    ]
+  },
+  {
+    "type": "struct",
+    "name": "paradex_paraclear::paraclear::interface::OrderV3",
+    "members": [
+      {
+        "name": "account",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "name": "market",
+        "type": "core::felt252"
+      },
+      {
+        "name": "side",
+        "type": "core::felt252"
+      },
+      {
+        "name": "orderType",
+        "type": "core::felt252"
+      },
+      {
+        "name": "size",
+        "type": "core::felt252"
+      },
+      {
+        "name": "price",
+        "type": "core::felt252"
+      },
+      {
+        "name": "signature_timestamp",
+        "type": "core::felt252"
+      },
+      {
+        "name": "is_reduce_only",
+        "type": "core::bool"
+      },
+      {
+        "name": "order_category",
+        "type": "paradex_paraclear::paraclear::interface::OrderCategory"
+      }
+    ]
+  },
+  {
+    "type": "struct",
+    "name": "paradex_paraclear::paraclear::interface::TradeRequestV3",
+    "members": [
+      {
+        "name": "id",
+        "type": "core::felt252"
+      },
+      {
+        "name": "size",
+        "type": "core::felt252"
+      },
+      {
+        "name": "price",
+        "type": "core::felt252"
+      },
+      {
+        "name": "traded_at",
+        "type": "core::felt252"
+      },
+      {
+        "name": "maker_order",
+        "type": "paradex_paraclear::paraclear::interface::OrderV3"
+      },
+      {
+        "name": "taker_order",
+        "type": "paradex_paraclear::paraclear::interface::OrderV3"
+      }
+    ]
+  },
+  {
+    "type": "struct",
+    "name": "core::integer::u256",
+    "members": [
+      {
+        "name": "low",
+        "type": "core::integer::u128"
+      },
+      {
+        "name": "high",
+        "type": "core::integer::u128"
+      }
+    ]
+  },
+  {
+    "type": "struct",
+    "name": "core::starknet::eth_address::EthAddress",
+    "members": [
+      {
+        "name": "address",
+        "type": "core::felt252"
+      }
+    ]
+  },
+  {
+    "type": "struct",
+    "name": "core::array::Span::<core::felt252>",
+    "members": [
+      {
+        "name": "snapshot",
+        "type": "@core::array::Array::<core::felt252>"
+      }
+    ]
+  },
+  {
+    "type": "struct",
+    "name": "paradex_paraclear::token::interface::TokenAssetBalance",
+    "members": [
+      {
+        "name": "token_address",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "name": "amount",
+        "type": "core::felt252"
+      },
+      {
+        "name": "prev",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "name": "next",
+        "type": "core::starknet::contract_address::ContractAddress"
+      }
+    ]
+  },
+  {
+    "type": "struct",
+    "name": "core::array::Span::<paradex_paraclear::token::interface::TokenAssetBalance>",
+    "members": [
+      {
+        "name": "snapshot",
+        "type": "@core::array::Array::<paradex_paraclear::token::interface::TokenAssetBalance>"
+      }
+    ]
+  },
+  {
+    "type": "struct",
+    "name": "paradex_paraclear::perpetual::interface::PerpetualAssetBalance",
+    "members": [
+      {
+        "name": "market",
+        "type": "core::felt252"
+      },
+      {
+        "name": "amount",
+        "type": "core::felt252"
+      },
+      {
+        "name": "cost",
+        "type": "core::felt252"
+      },
+      {
+        "name": "cached_funding",
+        "type": "core::felt252"
+      },
+      {
+        "name": "prev",
+        "type": "core::felt252"
+      },
+      {
+        "name": "next",
+        "type": "core::felt252"
+      }
+    ]
+  },
+  {
+    "type": "struct",
+    "name": "core::array::Span::<paradex_paraclear::perpetual::interface::PerpetualAssetBalance>",
+    "members": [
+      {
+        "name": "snapshot",
+        "type": "@core::array::Array::<paradex_paraclear::perpetual::interface::PerpetualAssetBalance>"
+      }
+    ]
+  },
+  {
+    "type": "interface",
+    "name": "paradex_paraclear::paraclear::interface::IParaclear",
+    "items": [
+      {
+        "type": "function",
+        "name": "decimals",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::integer::u8"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getName",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getVersion",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "get_global_configuration",
+        "inputs": [
+          {
+            "name": "variable_name",
+            "type": "core::byte_array::ByteArray"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "set_global_configuration",
+        "inputs": [
+          {
+            "name": "variable_name",
+            "type": "core::byte_array::ByteArray"
+          },
+          {
+            "name": "value",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "getLiquidateFee",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getBankruptcyAmount",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getFeeAccount",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "get_fee_share_account",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "get_fee_share_percentage",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getInsuranceFundAccount",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getSocializedLossFactor",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "setFeeAccount",
+        "inputs": [
+          {
+            "name": "address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "setFeeShare",
+        "inputs": [
+          {
+            "name": "recipient",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "fee_share_percentage",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "setLiquidationFee",
+        "inputs": [
+          {
+            "name": "fee",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "setInsuranceFundAccount",
+        "inputs": [
+          {
+            "name": "address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "getOracleContract",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "setOracleContract",
+        "inputs": [
+          {
+            "name": "address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "setBridgeContract",
+        "inputs": [
+          {
+            "name": "address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "setSettlementTokenAsset",
+        "inputs": [
+          {
+            "name": "token_address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "getSettlementTokenAsset",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "settle_trade_v3",
+        "inputs": [
+          {
+            "name": "trade",
+            "type": "paradex_paraclear::paraclear::interface::TradeRequestV3"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "execute_pending_transfers",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "get_pending_transfers_count",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::integer::u64"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "settle_market",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "market",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "delegated_market",
+        "inputs": [
+          {
+            "name": "market",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "delegateMarket",
+        "inputs": [
+          {
+            "name": "market",
+            "type": "core::felt252"
+          },
+          {
+            "name": "delegatee",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "account_liquidate_v2",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "liquidator",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "liquidation_share",
+            "type": "core::felt252"
+          },
+          {
+            "name": "maintenance_margin_requirement",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "account_transfer_partial",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "receiver",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "account_share",
+            "type": "core::felt252"
+          },
+          {
+            "name": "amount_collateral",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "deposit",
+        "inputs": [
+          {
+            "name": "token_address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "amount",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "deposit_on_behalf_of",
+        "inputs": [
+          {
+            "name": "recipient",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "token_address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "amount",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "withdraw",
+        "inputs": [
+          {
+            "name": "token_address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "amount",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "on_receive",
+        "inputs": [
+          {
+            "name": "l2_token",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "amount",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "depositor",
+            "type": "core::starknet::eth_address::EthAddress"
+          },
+          {
+            "name": "message",
+            "type": "core::array::Span::<core::felt252>"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "transfer",
+        "inputs": [
+          {
+            "name": "recipient",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "token_address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "amount",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "max_withdraw",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "token_address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "get_account_value",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getAccountValue",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "accountState",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "getAccountState",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "(core::array::Span::<paradex_paraclear::token::interface::TokenAssetBalance>, core::array::Span::<paradex_paraclear::perpetual::interface::PerpetualAssetBalance>)"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "get_account_free_balance",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getAccountFreeCollateralBalance",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "get_account_funding_cost_by_market",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "market",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getAccountUnrealizedPnlByMarket",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "market",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "get_account_unrealized_funding_pnl_by_market",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "market",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getAccountMarginRequirementByMarket",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "market",
+            "type": "core::felt252"
+          },
+          {
+            "name": "margin_check_type",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getAccountUnrealizedFundingPnl",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getAccountLiquidationPenalty",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getAccountMarginFraction",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "market",
+            "type": "core::felt252"
+          },
+          {
+            "name": "margin_check_type",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getAccountHealthCheck",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "margin_check_type",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getAccountHealthFactor",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getAccountUnrealizedPnl",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      }
+    ]
+  },
+  {
+    "type": "impl",
+    "name": "ParaclearLegacyImpl",
+    "interface_name": "paradex_paraclear::paraclear::interface::IParaclearLegacy"
+  },
+  {
+    "type": "interface",
+    "name": "paradex_paraclear::paraclear::interface::IParaclearLegacy",
+    "items": [
+      {
+        "type": "function",
+        "name": "settleMarket",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "market",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "external"
+      }
+    ]
+  },
+  {
+    "type": "impl",
+    "name": "PerpetualFutureImpl",
+    "interface_name": "paradex_paraclear::perpetual::interface::IPerpetualFuture"
+  },
+  {
+    "type": "struct",
+    "name": "paradex_paraclear::perpetual::interface::PerpetualMarginParams",
+    "members": [
+      {
+        "name": "imf_base",
+        "type": "core::felt252"
+      },
+      {
+        "name": "imf_factor",
+        "type": "core::felt252"
+      },
+      {
+        "name": "mmf_factor",
+        "type": "core::felt252"
+      },
+      {
+        "name": "imf_shift",
+        "type": "core::felt252"
+      }
+    ]
+  },
+  {
+    "type": "struct",
+    "name": "paradex_paraclear::perpetual::interface::PerpetualAsset",
+    "members": [
+      {
+        "name": "market",
+        "type": "core::felt252"
+      },
+      {
+        "name": "base_asset",
+        "type": "core::felt252"
+      },
+      {
+        "name": "quote_asset",
+        "type": "core::felt252"
+      },
+      {
+        "name": "tick_size",
+        "type": "core::felt252"
+      },
+      {
+        "name": "margin_params",
+        "type": "paradex_paraclear::perpetual::interface::PerpetualMarginParams"
+      }
+    ]
+  },
+  {
+    "type": "struct",
+    "name": "paradex_paraclear::perpetual::interface::PerpetualAssetBalanceDisplay",
+    "members": [
+      {
+        "name": "market",
+        "type": "core::felt252"
+      },
+      {
+        "name": "amount",
+        "type": "core::felt252"
+      },
+      {
+        "name": "cost",
+        "type": "core::felt252"
+      },
+      {
+        "name": "cached_funding",
+        "type": "core::felt252"
+      }
+    ]
+  },
+  {
+    "type": "struct",
+    "name": "paradex_paraclear::perpetual::interface::MarketFeeConfigRequest",
+    "members": [
+      {
+        "name": "maker_api",
+        "type": "core::felt252"
+      },
+      {
+        "name": "taker_api",
+        "type": "core::felt252"
+      },
+      {
+        "name": "maker_rpi",
+        "type": "core::felt252"
+      },
+      {
+        "name": "taker_rpi",
+        "type": "core::felt252"
+      },
+      {
+        "name": "maker_interactive",
+        "type": "core::felt252"
+      },
+      {
+        "name": "taker_interactive",
+        "type": "core::felt252"
+      }
+    ]
+  },
+  {
+    "type": "interface",
+    "name": "paradex_paraclear::perpetual::interface::IPerpetualFuture",
+    "items": [
+      {
+        "type": "function",
+        "name": "get_perpetual_asset",
+        "inputs": [
+          {
+            "name": "market",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "paradex_paraclear::perpetual::interface::PerpetualAsset"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "get_perpetual_asset_min_size_increment",
+        "inputs": [
+          {
+            "name": "market",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "get_perpetual_asset_balance",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "market",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "paradex_paraclear::perpetual::interface::PerpetualAssetBalanceDisplay"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "get_perpetual_asset_balance_full",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "market",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "paradex_paraclear::perpetual::interface::PerpetualAssetBalance"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "get_open_interest_by_market",
+        "inputs": [
+          {
+            "name": "market",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "get_total_realized_funding_pnl",
+        "inputs": [
+          {
+            "name": "market",
+            "type": "core::felt252"
+          },
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "get_total_realized_pnl",
+        "inputs": [
+          {
+            "name": "market",
+            "type": "core::felt252"
+          },
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "get_total_unrealized_funding_pnl",
+        "inputs": [
+          {
+            "name": "market",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "get_total_unrealized_pnl",
+        "inputs": [
+          {
+            "name": "market",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "create_perpetual_asset",
+        "inputs": [
+          {
+            "name": "new_asset",
+            "type": "paradex_paraclear::perpetual::interface::PerpetualAsset"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "update_perpetual_asset",
+        "inputs": [
+          {
+            "name": "new_asset",
+            "type": "paradex_paraclear::perpetual::interface::PerpetualAsset"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "update_perpetual_asset_min_size_increment",
+        "inputs": [
+          {
+            "name": "market",
+            "type": "core::felt252"
+          },
+          {
+            "name": "min_size_increment",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "set_perpetual_asset_balance_link",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "market",
+            "type": "core::felt252"
+          },
+          {
+            "name": "prev_market",
+            "type": "core::felt252"
+          },
+          {
+            "name": "next_market",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "get_perpetual_futures_mmf_factor",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::integer::u64"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "update_perpetual_futures_mmf_factor",
+        "inputs": [
+          {
+            "name": "mmf_factor",
+            "type": "core::integer::u64"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "getOpenInterestByMarket",
+        "inputs": [
+          {
+            "name": "market",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getPerpetualAsset",
+        "inputs": [
+          {
+            "name": "market",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "paradex_paraclear::perpetual::interface::PerpetualAsset"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getPerpetualAssetMinSizeIncrement",
+        "inputs": [
+          {
+            "name": "market",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getPerpetualAssetBalance",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "market",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "paradex_paraclear::perpetual::interface::PerpetualAssetBalanceDisplay"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "createPerpetualAsset",
+        "inputs": [
+          {
+            "name": "new_asset",
+            "type": "paradex_paraclear::perpetual::interface::PerpetualAsset"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "updatePerpetualAsset",
+        "inputs": [
+          {
+            "name": "new_asset",
+            "type": "paradex_paraclear::perpetual::interface::PerpetualAsset"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "updatePerpetualAssetMinSizeIncrement",
+        "inputs": [
+          {
+            "name": "market",
+            "type": "core::felt252"
+          },
+          {
+            "name": "min_size_increment",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "get_perpetual_future_market_fee_config_v2",
+        "inputs": [
+          {
+            "name": "market",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "paradex_paraclear::perpetual::interface::MarketFeeConfigRequest"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "set_perpetual_future_market_fee_config_v2",
+        "inputs": [
+          {
+            "name": "market",
+            "type": "core::felt252"
+          },
+          {
+            "name": "fee_config_v2",
+            "type": "paradex_paraclear::perpetual::interface::MarketFeeConfigRequest"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      }
+    ]
+  },
+  {
+    "type": "impl",
+    "name": "PerpetualOptionImpl",
+    "interface_name": "paradex_paraclear::perpetual::interface::IPerpetualOption"
+  },
+  {
+    "type": "struct",
+    "name": "paradex_paraclear::perpetual::interface::PerpetualOptionAsset",
+    "members": [
+      {
+        "name": "market",
+        "type": "core::felt252"
+      },
+      {
+        "name": "base_asset",
+        "type": "core::felt252"
+      },
+      {
+        "name": "quote_asset",
+        "type": "core::felt252"
+      },
+      {
+        "name": "tick_size",
+        "type": "core::felt252"
+      },
+      {
+        "name": "option_type",
+        "type": "core::felt252"
+      },
+      {
+        "name": "strike",
+        "type": "core::felt252"
+      }
+    ]
+  },
+  {
+    "type": "struct",
+    "name": "paradex_paraclear::perpetual::interface::PerpetualOptionMarginParams",
+    "members": [
+      {
+        "name": "premium_multiplier",
+        "type": "core::felt252"
+      },
+      {
+        "name": "long_itm",
+        "type": "core::felt252"
+      },
+      {
+        "name": "short_itm",
+        "type": "core::felt252"
+      },
+      {
+        "name": "short_otm",
+        "type": "core::felt252"
+      },
+      {
+        "name": "short_put_cap",
+        "type": "core::felt252"
+      }
+    ]
+  },
+  {
+    "type": "struct",
+    "name": "paradex_paraclear::perpetual::interface::PerpetualOptionCrossMarginParams",
+    "members": [
+      {
+        "name": "imf",
+        "type": "paradex_paraclear::perpetual::interface::PerpetualOptionMarginParams"
+      },
+      {
+        "name": "mmf",
+        "type": "paradex_paraclear::perpetual::interface::PerpetualOptionMarginParams"
+      }
+    ]
+  },
+  {
+    "type": "interface",
+    "name": "paradex_paraclear::perpetual::interface::IPerpetualOption",
+    "items": [
+      {
+        "type": "function",
+        "name": "get_perpetual_option_asset",
+        "inputs": [
+          {
+            "name": "market",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "paradex_paraclear::perpetual::interface::PerpetualOptionAsset"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "create_perpetual_option_asset",
+        "inputs": [
+          {
+            "name": "new_asset",
+            "type": "paradex_paraclear::perpetual::interface::PerpetualOptionAsset"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "update_perpetual_option_asset",
+        "inputs": [
+          {
+            "name": "new_asset",
+            "type": "paradex_paraclear::perpetual::interface::PerpetualOptionAsset"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "get_perpetual_option_margin_params",
+        "inputs": [
+          {
+            "name": "base_asset",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "paradex_paraclear::perpetual::interface::PerpetualOptionCrossMarginParams"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "create_perpetual_option_margin_params",
+        "inputs": [
+          {
+            "name": "base_asset",
+            "type": "core::felt252"
+          },
+          {
+            "name": "margin_params",
+            "type": "paradex_paraclear::perpetual::interface::PerpetualOptionCrossMarginParams"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "update_perpetual_option_margin_params",
+        "inputs": [
+          {
+            "name": "base_asset",
+            "type": "core::felt252"
+          },
+          {
+            "name": "margin_params",
+            "type": "paradex_paraclear::perpetual::interface::PerpetualOptionCrossMarginParams"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "get_perpetual_options_fee_cap",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "(core::integer::u128, core::integer::u128)"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "set_perpetual_options_fee_cap",
+        "inputs": [
+          {
+            "name": "negative_fee_cap",
+            "type": "core::integer::u128"
+          },
+          {
+            "name": "positive_fee_cap",
+            "type": "core::integer::u128"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      }
+    ]
+  },
+  {
+    "type": "impl",
+    "name": "PerpetualAssetImpl",
+    "interface_name": "paradex_paraclear::perpetual::interface::IPerpetualAsset"
+  },
+  {
+    "type": "interface",
+    "name": "paradex_paraclear::perpetual::interface::IPerpetualAsset",
+    "items": []
+  },
+  {
+    "type": "impl",
+    "name": "TokenImpl",
+    "interface_name": "paradex_paraclear::token::interface::IToken"
+  },
+  {
+    "type": "struct",
+    "name": "paradex_paraclear::token::interface::TokenAsset",
+    "members": [
+      {
+        "name": "initial_weight",
+        "type": "core::felt252"
+      },
+      {
+        "name": "maintenance_weight",
+        "type": "core::felt252"
+      },
+      {
+        "name": "conversion_weight",
+        "type": "core::felt252"
+      },
+      {
+        "name": "tick_size",
+        "type": "core::felt252"
+      },
+      {
+        "name": "token_address",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "name": "token_name",
+        "type": "core::felt252"
+      }
+    ]
+  },
+  {
+    "type": "interface",
+    "name": "paradex_paraclear::token::interface::IToken",
+    "items": [
+      {
+        "type": "function",
+        "name": "get_token_asset",
+        "inputs": [
+          {
+            "name": "token_address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "paradex_paraclear::token::interface::TokenAsset"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "create_token_asset",
+        "inputs": [
+          {
+            "name": "new_asset",
+            "type": "paradex_paraclear::token::interface::TokenAsset"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "update_token_asset",
+        "inputs": [
+          {
+            "name": "new_asset",
+            "type": "paradex_paraclear::token::interface::TokenAsset"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "get_token_asset_balance",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "token_address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "get_total_token_balance",
+        "inputs": [
+          {
+            "name": "token_address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "get_total_token_tvl",
+        "inputs": [
+          {
+            "name": "token_address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "pause_withdrawals",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "unpause_withdrawals",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "get_withdrawals_paused",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "pause_deposits",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "unpause_deposits",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "get_deposits_paused",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "set_transfer_registry",
+        "inputs": [
+          {
+            "name": "transfer_registry",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "get_transfer_registry",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getTokenAsset",
+        "inputs": [
+          {
+            "name": "token_address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "paradex_paraclear::token::interface::TokenAsset"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getTokenAssetBalance",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "token_address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::felt252"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "createTokenAsset",
+        "inputs": [
+          {
+            "name": "new_asset",
+            "type": "paradex_paraclear::token::interface::TokenAsset"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "pauseWithdrawals",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "unpauseWithdrawals",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      }
+    ]
+  },
+  {
+    "type": "impl",
+    "name": "AccountImpl",
+    "interface_name": "paradex_paraclear::account::interface::IAccount"
+  },
+  {
+    "type": "struct",
+    "name": "paradex_paraclear::account::interface::FeeRate",
+    "members": [
+      {
+        "name": "exists",
+        "type": "core::felt252"
+      },
+      {
+        "name": "maker",
+        "type": "core::felt252"
+      },
+      {
+        "name": "taker",
+        "type": "core::felt252"
+      }
+    ]
+  },
+  {
+    "type": "struct",
+    "name": "paradex_paraclear::account::interface::AccountReferral",
+    "members": [
+      {
+        "name": "referrer",
+        "type": "core::starknet::contract_address::ContractAddress"
+      },
+      {
+        "name": "fee_commission",
+        "type": "core::felt252"
+      },
+      {
+        "name": "fee_discount",
+        "type": "core::felt252"
+      }
+    ]
+  },
+  {
+    "type": "enum",
+    "name": "paradex_paraclear::account::interface::MarginMethodology",
+    "variants": [
+      {
+        "name": "CrossMargin",
+        "type": "()"
+      },
+      {
+        "name": "PortfolioMargin",
+        "type": "()"
+      }
+    ]
+  },
+  {
+    "type": "interface",
+    "name": "paradex_paraclear::account::interface::IAccount",
+    "items": [
+      {
+        "type": "function",
+        "name": "get_account_fee_rate",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "fee_kind",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "paradex_paraclear::account::interface::FeeRate"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "set_account_fee_rate",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "maker_fee",
+            "type": "core::felt252"
+          },
+          {
+            "name": "taker_fee",
+            "type": "core::felt252"
+          },
+          {
+            "name": "asset_kind",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "set_global_fee_rate",
+        "inputs": [
+          {
+            "name": "maker_fee",
+            "type": "core::felt252"
+          },
+          {
+            "name": "taker_fee",
+            "type": "core::felt252"
+          },
+          {
+            "name": "fee_kind",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "get_account_referral",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "paradex_paraclear::account::interface::AccountReferral"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "set_account_referral",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "referrer",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "commission",
+            "type": "core::felt252"
+          },
+          {
+            "name": "discount",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "get_account_state",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "(core::array::Array::<paradex_paraclear::token::interface::TokenAssetBalance>, core::array::Array::<paradex_paraclear::perpetual::interface::PerpetualAssetBalance>)"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "get_accounts",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::array::Array::<core::starknet::contract_address::ContractAddress>"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "add_account",
+        "inputs": [
+          {
+            "name": "account_address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "remove_account",
+        "inputs": [
+          {
+            "name": "account_address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "account_state",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "all_account_states",
+        "inputs": [],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "getAccountFeeRate",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "paradex_paraclear::account::interface::FeeRate"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "getAccounts",
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "core::array::Array::<core::felt252>"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "addAccount",
+        "inputs": [
+          {
+            "name": "account_address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "allAccountStates",
+        "inputs": [],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "removeAccount",
+        "inputs": [
+          {
+            "name": "account_address",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::bool"
+          }
+        ],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "setAccountReferral",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "referrer",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "commission",
+            "type": "core::felt252"
+          },
+          {
+            "name": "discount",
+            "type": "core::felt252"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "get_account_margin_methodology",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "paradex_paraclear::account::interface::MarginMethodology"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "set_account_margin_methodology",
+        "inputs": [
+          {
+            "name": "account",
+            "type": "core::starknet::contract_address::ContractAddress"
+          },
+          {
+            "name": "methodology",
+            "type": "paradex_paraclear::account::interface::MarginMethodology"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      }
+    ]
+  },
+  {
+    "type": "constructor",
+    "name": "constructor",
+    "inputs": [
+      {
+        "name": "default_admin",
+        "type": "core::starknet::contract_address::ContractAddress"
+      }
+    ]
+  },
+  {
+    "type": "function",
+    "name": "upgrade",
+    "inputs": [
+      {
+        "name": "new_class_hash",
+        "type": "core::starknet::class_hash::ClassHash"
+      }
+    ],
+    "outputs": [],
+    "state_mutability": "external"
+  },
+  {
+    "type": "event",
+    "name": "openzeppelin_access::accesscontrol::accesscontrol::AccessControlComponent::RoleGranted",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "role",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "account",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "sender",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "openzeppelin_access::accesscontrol::accesscontrol::AccessControlComponent::RoleGrantedWithDelay",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "role",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "account",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "sender",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "delay",
+        "type": "core::integer::u64",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "openzeppelin_access::accesscontrol::accesscontrol::AccessControlComponent::RoleRevoked",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "role",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "account",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "sender",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "openzeppelin_access::accesscontrol::accesscontrol::AccessControlComponent::RoleAdminChanged",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "role",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "previous_admin_role",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "new_admin_role",
+        "type": "core::felt252",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "openzeppelin_access::accesscontrol::accesscontrol::AccessControlComponent::Event",
+    "kind": "enum",
+    "variants": [
+      {
+        "name": "RoleGranted",
+        "type": "openzeppelin_access::accesscontrol::accesscontrol::AccessControlComponent::RoleGranted",
+        "kind": "nested"
+      },
+      {
+        "name": "RoleGrantedWithDelay",
+        "type": "openzeppelin_access::accesscontrol::accesscontrol::AccessControlComponent::RoleGrantedWithDelay",
+        "kind": "nested"
+      },
+      {
+        "name": "RoleRevoked",
+        "type": "openzeppelin_access::accesscontrol::accesscontrol::AccessControlComponent::RoleRevoked",
+        "kind": "nested"
+      },
+      {
+        "name": "RoleAdminChanged",
+        "type": "openzeppelin_access::accesscontrol::accesscontrol::AccessControlComponent::RoleAdminChanged",
+        "kind": "nested"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "openzeppelin_introspection::src5::SRC5Component::Event",
+    "kind": "enum",
+    "variants": []
+  },
+  {
+    "type": "event",
+    "name": "openzeppelin_upgrades::upgradeable::UpgradeableComponent::Upgraded",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "class_hash",
+        "type": "core::starknet::class_hash::ClassHash",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "openzeppelin_upgrades::upgradeable::UpgradeableComponent::Event",
+    "kind": "enum",
+    "variants": [
+      {
+        "name": "Upgraded",
+        "type": "openzeppelin_upgrades::upgradeable::UpgradeableComponent::Upgraded",
+        "kind": "nested"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::perpetual::future::PerpetualFutureComponent::PerpetualAssetUpdated",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "updated_asset",
+        "type": "paradex_paraclear::perpetual::interface::PerpetualAsset",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::perpetual::future::PerpetualFutureComponent::PerpetualAssetBalanceUpdateV3",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "account",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "market",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "amount",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "cost",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "trade_id",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "trade_size",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "trade_price",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "realized_pnl",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "realized_funding",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "cached_funding",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "prev_funding",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "block_timestamp",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "settlement_token_asset_price",
+        "type": "core::felt252",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::perpetual::future::PerpetualFutureComponent::PerpetualFuturesMmfFactorUpdated",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "previous_mmf_factor",
+        "type": "core::integer::u64",
+        "kind": "data"
+      },
+      {
+        "name": "new_mmf_factor",
+        "type": "core::integer::u64",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::perpetual::future::PerpetualFutureComponent::PerpetualFuturesMarketFeeConfigV2Updated",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "market",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "fee_config",
+        "type": "paradex_paraclear::perpetual::interface::MarketFeeConfigRequest",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::perpetual::future::PerpetualFutureComponent::Event",
+    "kind": "enum",
+    "variants": [
+      {
+        "name": "PerpetualAssetUpdated",
+        "type": "paradex_paraclear::perpetual::future::PerpetualFutureComponent::PerpetualAssetUpdated",
+        "kind": "nested"
+      },
+      {
+        "name": "PerpetualAssetBalanceUpdateV3",
+        "type": "paradex_paraclear::perpetual::future::PerpetualFutureComponent::PerpetualAssetBalanceUpdateV3",
+        "kind": "nested"
+      },
+      {
+        "name": "PerpetualFuturesMmfFactorUpdated",
+        "type": "paradex_paraclear::perpetual::future::PerpetualFutureComponent::PerpetualFuturesMmfFactorUpdated",
+        "kind": "nested"
+      },
+      {
+        "name": "PerpetualFuturesMarketFeeConfigV2Updated",
+        "type": "paradex_paraclear::perpetual::future::PerpetualFutureComponent::PerpetualFuturesMarketFeeConfigV2Updated",
+        "kind": "nested"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::perpetual::option::PerpetualOptionComponent::PerpetualOptionAssetUpdated",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "updated_asset",
+        "type": "paradex_paraclear::perpetual::interface::PerpetualOptionAsset",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::perpetual::option::PerpetualOptionComponent::PerpetualOptionMarginParamsUpdated",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "base_asset",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "updated_margin_params",
+        "type": "paradex_paraclear::perpetual::interface::PerpetualOptionCrossMarginParams",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::perpetual::option::PerpetualOptionComponent::PerpetualOptionsFeeCapUpdated",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "negative_fee_cap",
+        "type": "core::integer::u128",
+        "kind": "data"
+      },
+      {
+        "name": "positive_fee_cap",
+        "type": "core::integer::u128",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::perpetual::option::PerpetualOptionComponent::Event",
+    "kind": "enum",
+    "variants": [
+      {
+        "name": "PerpetualOptionAssetUpdated",
+        "type": "paradex_paraclear::perpetual::option::PerpetualOptionComponent::PerpetualOptionAssetUpdated",
+        "kind": "nested"
+      },
+      {
+        "name": "PerpetualOptionMarginParamsUpdated",
+        "type": "paradex_paraclear::perpetual::option::PerpetualOptionComponent::PerpetualOptionMarginParamsUpdated",
+        "kind": "nested"
+      },
+      {
+        "name": "PerpetualOptionsFeeCapUpdated",
+        "type": "paradex_paraclear::perpetual::option::PerpetualOptionComponent::PerpetualOptionsFeeCapUpdated",
+        "kind": "nested"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::perpetual::perpetual_asset::PerpetualAssetComponent::Event",
+    "kind": "enum",
+    "variants": []
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::token::token::TokenComponent::TokenAssetBalanceUpdate",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "account",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "token_address",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "prev_amount",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "updated_amount",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "is_liquidation",
+        "type": "core::felt252",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::token::token::TokenComponent::Deposit",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "account",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "token_address",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "amount",
+        "type": "core::felt252",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::token::token::TokenComponent::Withdraw",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "account",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "token_address",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "amount",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "socialized_loss_factor",
+        "type": "core::felt252",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::token::token::TokenComponent::Transfer",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "sender",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "recipient",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "token_address",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "amount",
+        "type": "core::felt252",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::token::token::TokenComponent::PendingTransferExecuted",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "trade_id",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "recipient",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "token_address",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "amount",
+        "type": "core::felt252",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::token::token::TokenComponent::TokenAssetUpdated",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "updated_asset",
+        "type": "paradex_paraclear::token::interface::TokenAsset",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::token::token::TokenComponent::Event",
+    "kind": "enum",
+    "variants": [
+      {
+        "name": "TokenAssetBalanceUpdate",
+        "type": "paradex_paraclear::token::token::TokenComponent::TokenAssetBalanceUpdate",
+        "kind": "nested"
+      },
+      {
+        "name": "Deposit",
+        "type": "paradex_paraclear::token::token::TokenComponent::Deposit",
+        "kind": "nested"
+      },
+      {
+        "name": "Withdraw",
+        "type": "paradex_paraclear::token::token::TokenComponent::Withdraw",
+        "kind": "nested"
+      },
+      {
+        "name": "Transfer",
+        "type": "paradex_paraclear::token::token::TokenComponent::Transfer",
+        "kind": "nested"
+      },
+      {
+        "name": "PendingTransferExecuted",
+        "type": "paradex_paraclear::token::token::TokenComponent::PendingTransferExecuted",
+        "kind": "nested"
+      },
+      {
+        "name": "TokenAssetUpdated",
+        "type": "paradex_paraclear::token::token::TokenComponent::TokenAssetUpdated",
+        "kind": "nested"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::account::account::AccountComponent::AccountStateEmittedV2",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "account",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "num_token_balances",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "num_perpetual_balances",
+        "type": "core::felt252",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::account::account::AccountComponent::AccountReferralUpdate",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "account",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "referrer",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "fee_commission",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "fee_discount",
+        "type": "core::felt252",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::account::account::AccountComponent::AccountMarginMethodologyUpdate",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "account",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "methodology",
+        "type": "paradex_paraclear::account::interface::MarginMethodology",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::account::account::AccountComponent::AccountLiquidated",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "account",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "liquidator",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "token_assets_value",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "margin_requirement",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "unrealized_pnl",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "liquidation_penalty",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "liquidation_share",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "is_partial_liquidation",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "oracle_snapshot_id",
+        "type": "core::felt252",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::account::account::AccountComponent::LiquidationFailed",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "error_code",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "error_message",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "account",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::account::account::AccountComponent::AccountTransfer",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "account",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "receiver",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "share",
+        "type": "core::felt252",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::account::account::AccountComponent::Fee",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "account",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "fee",
+        "type": "core::felt252",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::account::account::AccountComponent::FeeShareUpdate",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "account",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "fee_share",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "previous_account",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "previous_fee_share",
+        "type": "core::felt252",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::account::account::AccountComponent::FeeShare",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "account",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "fee",
+        "type": "core::felt252",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::account::account::AccountComponent::Event",
+    "kind": "enum",
+    "variants": [
+      {
+        "name": "AccountStateEmittedV2",
+        "type": "paradex_paraclear::account::account::AccountComponent::AccountStateEmittedV2",
+        "kind": "nested"
+      },
+      {
+        "name": "AccountReferralUpdate",
+        "type": "paradex_paraclear::account::account::AccountComponent::AccountReferralUpdate",
+        "kind": "nested"
+      },
+      {
+        "name": "AccountMarginMethodologyUpdate",
+        "type": "paradex_paraclear::account::account::AccountComponent::AccountMarginMethodologyUpdate",
+        "kind": "nested"
+      },
+      {
+        "name": "AccountLiquidated",
+        "type": "paradex_paraclear::account::account::AccountComponent::AccountLiquidated",
+        "kind": "nested"
+      },
+      {
+        "name": "LiquidationFailed",
+        "type": "paradex_paraclear::account::account::AccountComponent::LiquidationFailed",
+        "kind": "nested"
+      },
+      {
+        "name": "AccountTransfer",
+        "type": "paradex_paraclear::account::account::AccountComponent::AccountTransfer",
+        "kind": "nested"
+      },
+      {
+        "name": "Fee",
+        "type": "paradex_paraclear::account::account::AccountComponent::Fee",
+        "kind": "nested"
+      },
+      {
+        "name": "FeeShareUpdate",
+        "type": "paradex_paraclear::account::account::AccountComponent::FeeShareUpdate",
+        "kind": "nested"
+      },
+      {
+        "name": "FeeShare",
+        "type": "paradex_paraclear::account::account::AccountComponent::FeeShare",
+        "kind": "nested"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::paraclear::paraclear::Paraclear::TradeSettled",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "trade_id",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "market",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "price",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "size",
+        "type": "core::felt252",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::paraclear::paraclear::Paraclear::SettleTradeFailedV3",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "error_code",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "error_message",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "trade",
+        "type": "paradex_paraclear::paraclear::interface::TradeRequestV3",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::paraclear::paraclear::Paraclear::PositionSettled",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "id",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "account",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "market",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "price",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "size",
+        "type": "core::felt252",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::paraclear::paraclear::Paraclear::OracleContractUpdate",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "from_oracle",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "to_oracle",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::paraclear::paraclear::Paraclear::GlobalConfigurationUpdate",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "variable_name",
+        "type": "core::byte_array::ByteArray",
+        "kind": "data"
+      },
+      {
+        "name": "previous_value",
+        "type": "core::felt252",
+        "kind": "data"
+      },
+      {
+        "name": "value",
+        "type": "core::felt252",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "paradex_paraclear::paraclear::paraclear::Paraclear::Event",
+    "kind": "enum",
+    "variants": [
+      {
+        "name": "AccessControlEvent",
+        "type": "openzeppelin_access::accesscontrol::accesscontrol::AccessControlComponent::Event",
+        "kind": "flat"
+      },
+      {
+        "name": "SRC5Event",
+        "type": "openzeppelin_introspection::src5::SRC5Component::Event",
+        "kind": "flat"
+      },
+      {
+        "name": "UpgradeableEvent",
+        "type": "openzeppelin_upgrades::upgradeable::UpgradeableComponent::Event",
+        "kind": "flat"
+      },
+      {
+        "name": "PerpetualFutureEvent",
+        "type": "paradex_paraclear::perpetual::future::PerpetualFutureComponent::Event",
+        "kind": "flat"
+      },
+      {
+        "name": "PerpetualOptionEvent",
+        "type": "paradex_paraclear::perpetual::option::PerpetualOptionComponent::Event",
+        "kind": "flat"
+      },
+      {
+        "name": "PerpetualAssetEvent",
+        "type": "paradex_paraclear::perpetual::perpetual_asset::PerpetualAssetComponent::Event",
+        "kind": "flat"
+      },
+      {
+        "name": "TokenEvent",
+        "type": "paradex_paraclear::token::token::TokenComponent::Event",
+        "kind": "flat"
+      },
+      {
+        "name": "AccountEvent",
+        "type": "paradex_paraclear::account::account::AccountComponent::Event",
+        "kind": "flat"
+      },
+      {
+        "name": "TradeSettled",
+        "type": "paradex_paraclear::paraclear::paraclear::Paraclear::TradeSettled",
+        "kind": "nested"
+      },
+      {
+        "name": "SettleTradeFailedV3",
+        "type": "paradex_paraclear::paraclear::paraclear::Paraclear::SettleTradeFailedV3",
+        "kind": "nested"
+      },
+      {
+        "name": "PositionSettled",
+        "type": "paradex_paraclear::paraclear::paraclear::Paraclear::PositionSettled",
+        "kind": "nested"
+      },
+      {
+        "name": "OracleContractUpdate",
+        "type": "paradex_paraclear::paraclear::paraclear::Paraclear::OracleContractUpdate",
+        "kind": "nested"
+      },
+      {
+        "name": "GlobalConfigurationUpdate",
+        "type": "paradex_paraclear::paraclear::paraclear::Paraclear::GlobalConfigurationUpdate",
+        "kind": "nested"
+      }
+    ]
+  }
+]

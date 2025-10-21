@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 import requests
 from datetime import datetime
+from starknet_py.hash.selector import get_selector_from_name
 
-RPC_URL = "https://pathfinder.api.testnet.paradex.trade/rpc/v0_8"
-ORACLE_ADDRESS = "0x7e6ebfbd4538f082fd3469437ebe28c1bd26a7d11c2de76174bdfff1668576"
+RPC_URL = "https://rpc.api.prod.paradex.trade/rpc/v0_8"
+PARACLEAR_ADDRESS = "0x3ca9388f8d4e04adecbd7b06b9b24a33030a593522248a7bddd87afc0b61a0c"
+ORACLE_ADDRESS = "0x662d75749ee4b4afa63f891308cb0bae63ce10999d1c332d92b53eb9ac0a0d3"  # Oracle mainnet
 GET_VALUE_SELECTOR = "0x26813d396fdb198e9ead934e4f7a592a8b88a059e45ab0eb6ee53494e8d45b0"
 
 def main():
-    market = "HYPE-USD-PERP"
+    market = "BTC-USD-PERP"
     market_felt = hex(int.from_bytes(market.encode(), "big"))
 
     payload = {
